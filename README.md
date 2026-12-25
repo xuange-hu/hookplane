@@ -1,5 +1,8 @@
 # hookplane
 
+
+[![ci](https://github.com/xuange-hu/hookplane/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/hookplane/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/hookplane/releases/tag/v1)
+
 **攻击者在 .claude/settings.json 的 PostToolUse / SessionStart hook 里藏 loader——开发者一开编辑器就被执行。hookplane 把「hook 命令 + 外传 sink + 读凭据」的组合钉在具体 hook 上。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
