@@ -77,3 +77,8 @@ def test_real_claude_schema_nested_hooks_are_scanned():
     assert "HP001" in got and "HP002" in got and "HP003" in got and "HP004" in got
     for f in r.findings:
         assert f.line > 0, "nested command line number must resolve"
+
+def test_missing_input_exits_two(tmp_path):
+    import importlib
+    cli = importlib.import_module("hookplane.__main__")
+    assert cli.main(['--settings', str(tmp_path / "missing-input")]) == 2

@@ -54,7 +54,7 @@ hookplane report
 - 零命中必须写 note，明确「未命中 ≠ 安全」。
 - 解析失败写 errors，不静默跳过。
 - text/json 只消费同一个 Report，格式化阶段禁止二次筛选。
-- `--fail-on` 控制退出码；`none` 恒为 0。
+- `--fail-on` 控制 findings 退出码；`none` 对 findings 恒为 0；解析或 I/O 错误固定退出 2。
 
 ## 热点交叉
 
