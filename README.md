@@ -43,6 +43,8 @@ hookplane report
 ## 设计要点
 
 - Hooks are grouped by event name; every command is audited independently with its event as context.
+- Supports both Claude Code's real nested schema (`event -> [{matcher, hooks: [{type, command}]}]`) and the flat `event -> [{command}]` form; regression-tested against 5 real `.claude/settings.json` files from public repos (0 false positives, 6 hook commands scanned).
+- `HP002` requires a write-ish command (`>`, `cp`, `mv`, `tee`, …) touching an outside path — an absolute path to an interpreter like `C:\Program Files\Git\bin\bash.exe` is not a write.
 - Remote loader = fetch piped to interpreter, matching the AI Hulud open-folder-to-loader pattern.
 - Secret reads (id_rsa, .env, API_KEY) are elevated because the hook runs with the developer's privileges.
 - Error suppression is a separate medium signal — it does not require a loader to be suspicious.
